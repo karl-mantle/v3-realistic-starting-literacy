@@ -1,25 +1,4 @@
 ﻿on_game_started = {
-	effect = {
-		# Memento Mori
-		every_country = {
-			every_interest_group = {
-				leader = {
-					if = {
-						limit = {
-							NOT = {
-								has_variable = memento_mori_immunity
-							}
-						}
-						set_variable = {
-							name = memento_mori_immunity
-							years = 5
-						}
-					}
-				}
-			}
-		}
-	}
-	# above is necessary from vanilla, on_game_started always overwrites
 	on_actions = {
 		calculate_literacy_rate_on_action
 	}
@@ -72,8 +51,8 @@ calculate_literacy_rate_on_action = {
 						if = {
 							limit = {
 								OR = {
-									prev.owner = { capital.region = sr:region_baltic }
-									prev.owner = { capital.region = sr:region_rhine }
+									state.owner = { capital.state_region = { is_in_geographic_region = geographic_region_baltic_old } }
+									state.owner = { capital.state_region = { is_in_geographic_region = geographic_region_rhine_old } }
 									this.culture = cu:scottish
 								}
 							}
@@ -82,9 +61,9 @@ calculate_literacy_rate_on_action = {
 						if = {
 							limit = {
 								OR = {
-									prev.owner = { capital.region = sr:region_north_germany }
-									prev.owner = { capital.region = sr:region_south_germany }
-									prev.owner = c:SWI
+									state.owner = { capital.state_region = { is_in_geographic_region = geographic_region_north_germany_old } }
+									state.owner = { capital.state_region = { is_in_geographic_region = geographic_region_south_germany_old } }
+									state.owner = c:SWI
 									this.culture = cu:yankee
 								}
 							}
@@ -92,7 +71,7 @@ calculate_literacy_rate_on_action = {
 						}
 						if = {
 							limit = {
-								NOT = { this.culture = { has_discrimination_trait = european_heritage } }
+								NOT = { this.culture = { has_discrimination_trait_group = heritage_group_european } }
 							}
 							multiply = 0.5
 						}
@@ -150,9 +129,9 @@ calculate_literacy_rate_on_action = {
 						if = {
 							limit = {
 								OR = {
-									prev.owner = { capital.region = sr:region_rhine }
-									prev.owner = { capital.region = sr:region_north_germany }
-									prev.owner = c:SWI
+									state.owner = { capital.state_region = { is_in_geographic_region = geographic_region_rhine_old } }
+									state.owner = { capital.state_region = { is_in_geographic_region = geographic_region_north_germany_old } }
+									state.owner = c:SWI
 									this.culture = cu:french
 								}
 								NOT = {
@@ -164,10 +143,10 @@ calculate_literacy_rate_on_action = {
 						if = {
 							limit = {
 								OR = {
-									prev.owner = { capital.region = sr:region_france }
-									prev.owner = { capital.region = sr:region_south_germany }
-									prev.owner = { capital.region = sr:region_occitania }
-									prev.owner = { capital.region = sr:region_italy }
+									state.owner = { capital.state_region = { is_in_geographic_region = geographic_region_france_old } }
+									state.owner = { capital.state_region = { is_in_geographic_region = geographic_region_south_germany_old } }
+									state.owner = { capital.state_region = { is_in_geographic_region = geographic_region_occitania_old } }
+									state.owner = { capital.state_region = { is_in_geographic_region = geographic_region_italy_old } }
 								}
 								OR = {
 									this.culture = cu:north_italian
@@ -183,10 +162,10 @@ calculate_literacy_rate_on_action = {
 						}
 						if = {
 							limit = {
-								prev.owner = { country_is_in_americas = yes }
+								state.owner = { capital.state_region = { is_in_geographic_region = geographic_region_americas } }
 								OR = {
-									this.culture = { has_discrimination_trait = lusophone }
-									this.culture = { has_discrimination_trait = hispanophone }
+									this.culture = { has_discrimination_trait = language_lusophone }
+									this.culture = { has_discrimination_trait = language_hispanophone }
 								}
 								NOT = { this.culture = cu:caribeno }
 								NOT = { this.culture = cu:mexican }
@@ -318,8 +297,8 @@ calculate_literacy_rate_on_action = {
 						if = {
 							limit = {
 								OR = {
-									prev.owner = c:TUR
-									prev.owner = c:EGY
+									state.owner = c:TUR
+									state.owner = c:EGY
 								}
 								OR = {
 									this.culture = cu:turkish
@@ -333,9 +312,9 @@ calculate_literacy_rate_on_action = {
 						if = {
 							limit = {
 								OR = {
-									prev.owner = { capital.region = sr:region_north_africa }
-									prev.owner = { capital.region = sr:region_senegal }
-									prev.owner = { capital.region = sr:region_niger }
+									state.owner = { capital.state_region = { is_in_geographic_region = geographic_region_north_africa_old } }
+									state.owner = { capital.state_region = { is_in_geographic_region = geographic_region_senegal_old } }
+									state.owner = { capital.state_region = { is_in_geographic_region = geographic_region_niger_old } }
 								}
 								NOR = {
 									this.culture = cu:bedouin
@@ -458,8 +437,8 @@ calculate_literacy_rate_on_action = {
 						}
 						if = {
 							limit = {
-								prev.owner = { capital.region = sr:region_indochina }
-								NOT = { this.culture = { has_discrimination_trait = sinosphere } }
+								state.owner = { capital.state_region = { is_in_geographic_region = geographic_region_indochina } }
+								NOT = { this.culture = { has_discrimination_trait = tradition_sinosphere } }
 							}
 							multiply = 0.8
 						}
@@ -504,7 +483,7 @@ calculate_literacy_rate_on_action = {
 						has_pop_religion = gelugpa
 						has_pop_religion = sikh
 						AND = {
-							prev.owner = c:BAL
+							state.owner = c:BAL
 							has_pop_religion = hindu
 						}
 					}
@@ -552,8 +531,8 @@ calculate_literacy_rate_on_action = {
 							limit = {
 								OR = {
 									this.culture = cu:tibetan
-									this.culture = { has_discrimination_trait = burmese_language }
-									this.culture = { has_discrimination_trait = tai }
+									this.culture = { has_discrimination_trait = language_burmic }
+									this.culture = { has_discrimination_trait = heritage_tai }
 								}
 							}
 							multiply = 1.5
