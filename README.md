@@ -1,4 +1,4 @@
-# v3-realistic-starting-literacy
+# Realistic Starting Literacy
 
 Game version: **1.15** (Ivan-Chai)
 
