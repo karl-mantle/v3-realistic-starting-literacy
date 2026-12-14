@@ -1,13 +1,12 @@
 {
-  "name" : "Realistic Starting Literacy",
-  "id" : "",
-  "version" : "2.1.0",
-  "supported_game_version" : "1.15.*",
-  "short_description" : "A mod for Victoria 3 which changes the starting literacy rates to more appropriate levels.",
-  "picture" : "thumbnail.png",
-  "tags" : ["fix"],
-  "relationships" : [],
-  "game_custom_data" : {
-    "multiplayer_synchronized" : true
+  "name": "v3-realistic-starting-literacy",
+  "id": "",
+  "version": "2.1.0",
+  "supported_game_version": "1.15.*",
+  "short_description": "Updates Victoria 3's starting POPs literacy rates to more appropriate values.",
+  "tags": [],
+  "relationships": [],
+  "game_custom_data": {
+    "multiplayer_synchronized": true
   }
 }

@@ -1,0 +1,13 @@
+{
+  "name": "Realistic Starting Literacy",
+  "id": "",
+  "version": "2.1.0",
+  "supported_game_version": "1.15.*",
+  "short_description": "Updates Victoria 3's starting POPs literacy rates to more appropriate values.",
+  "picture": "thumbnail.png",
+  "tags": [],
+  "relationships": [],
+  "game_custom_data": {
+    "multiplayer_synchronized": true
+  }
+}
